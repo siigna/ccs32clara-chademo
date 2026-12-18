@@ -29,7 +29,7 @@ nix build .#C09      # any config name from configs.json is a package
 nix develop          # shell with arm-none-eabi-gcc, make, python3, node for the make flow above
 ```
 
-- `flake.nix` takes libopencm3 from a flake input pinned to the submodule's commit; bump both together. It overrides the Makefile's `date`-based `GITHUB_VERSION` with `<commit date>-<short rev>`. New files must be `git add`ed before Nix sees them.
+- `flake.nix` takes libopencm3 from a flake input pinned to the submodule's commit; bump both together. It overrides the Makefile's `date`-based `GITHUB_VERSION` with `<commit date>-<short rev>`. New files must be `git add`ed before Nix sees them. The toolchain is pinned to GCC 14 because that reproduces upstream's CI release binaries almost byte-for-byte; GCC 13 and 15 produce different code.
 - Without Nix: needs `arm-none-eabi-gcc` (+ newlib) on PATH. Windows notes: `build-windows.txt`.
 - There are no tests and no linter. The Makefile `Test` target points at a `test/` directory that does not exist; `exi/test/` is upstream OpenV2G sample code and is not built. Verification is: it compiles (`-Wall -Wextra -pedantic`), then real charging sessions with serial logs.
 - No flashing/debug-probe workflow: firmware is installed by USB stick via the bootloader (see readme "Firmware update").

@@ -17,6 +17,10 @@
       systems = [ "aarch64-linux" "x86_64-linux" ];
       forAll = f: nixpkgs.lib.genAttrs systems (s: f nixpkgs.legacyPackages.${s});
 
+      # GCC 14 reproduces upstream's CI release binaries (20261104-575: all but one
+      # operand-swapped compare). 13 and 15 generate different code; don't bump casually.
+      gcc = pkgs: pkgs.gcc-arm-embedded-14;
+
       bin = "My407ccs2chademo.bin"; # the adapter's bootloader only accepts this file name
       version = "${builtins.substring 0 8 self.lastModifiedDate}-${self.shortRev or self.dirtyShortRev or "dirty"}";
       variants = map (c: c.name) (builtins.fromJSON (builtins.readFile ./configs.json)).configs;
@@ -26,7 +30,7 @@
           pname = "ccs32clara-chademo";
           inherit version;
           src = self;
-          nativeBuildInputs = [ pkgs.gcc-arm-embedded pkgs.python3 ];
+          nativeBuildInputs = [ (gcc pkgs) pkgs.python3 ];
           postPatch = ''
             rmdir libopencm3
             cp -r ${libopencm3} libopencm3
@@ -61,7 +65,7 @@
 
       devShells = forAll (pkgs: {
         default = pkgs.mkShellNoCC {
-          packages = [ pkgs.gcc-arm-embedded pkgs.gnumake pkgs.python3 pkgs.nodejs ];
+          packages = [ (gcc pkgs) pkgs.gnumake pkgs.python3 pkgs.nodejs ];
         };
       });
     };
