@@ -263,6 +263,14 @@ If you want to compile the software from scratch, you can follow these instructi
 
 This will output a My407ccs2chademo.bin file that you can flash onto the adapter
 
+### Nix
+
+- nix build github:osexpert/ccs32clara-chademo (or `nix build` in a checkout; no submodule init needed)
+- Variants from configs.json are separate packages, eg. `nix build .#C09`
+- `nix develop` gives a shell with the toolchain for the regular `make get-deps` / `make`
+
+This will output result/My407ccs2chademo.bin
+
 ### Windows
 
 - Instructions in build-windows.txt

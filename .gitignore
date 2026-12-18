@@ -19,3 +19,7 @@ stm32_canloader.hex
 
 # Visual Studio 2015/2017 cache/options directory
 .vs/
+
+# Nix
+result
+result-*
